@@ -1,0 +1,36 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Wedding Invitation",
+        "subtitle": "Natalija & Aleksandar",
+        "description": "You are invited to the wedding of Natalija and Aleksandar.\n\nOn 7 August 2027, in Kruševac, two people will celebrate the start of their life together, and this app is their personal invitation to you.\n\nOpen the app and you will find a sealed invitation waiting. Tap the seal to open it and reveal the details of the day. Want to see it again? Just choose the option to open it once more.\n\nThe design is simple and elegant, with refined lettering, soft gradients and gentle touch feedback that make opening the invitation feel special.\n\nThe invitation is written in Serbian.",
+        "keywords": [
+          "pozivnica",
+          "venčanje",
+          "svadba",
+          "kruševac",
+          "seal",
+          "digital",
+          "card",
+          "couple",
+          "bride",
+          "groom",
+          "save",
+          "date"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Natalija & Aleksandar",
+        "shortDescription": "Digital wedding invitation: tap the seal to open it. Kruševac, 7 August 2027.",
+        "fullDescription": "Natalija and Aleksandar are getting married, and this app is their personal invitation to you.\n\nThe celebration takes place on 7 August 2027 in Kruševac. When you launch the app, a sealed invitation appears on screen. Tap the seal to open it and see the details of the day. If you would like to enjoy the moment again, a button lets you open it one more time.\n\nA wedding invitation made for your phone\nInstead of paper, guests receive a digital card with an elegant look: classic serif lettering, soft gradients and subtle animation. Gentle haptic feedback makes the opening feel tactile and memorable.\n\nSimple by design\nThere is no account to create and nothing to set up. Install it, tap the seal and the invitation is yours to read whenever you like.\n\nThe text of the invitation is in Serbian (Pozivnica).\n\nWe look forward to celebrating with you."
+      }
+    }
+  }
+}
