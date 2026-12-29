@@ -156,3 +156,11 @@
     color: var(--color-foreground);
   }
 }
+
+/* The champagne ground shown for the instant before the invitation draws itself. */
+@utility invitation-ground {
+  background-color: #eadbbd;
+  @media (prefers-color-scheme: dark) {
+    background-color: #17110a;
+  }
+}
