@@ -6,8 +6,8 @@ export const invitation = {
   baptism: "i krštenje Maksima",
   date: "07.08.2027.",
   time: "od 17 časova",
-  venue: "Sala Nešvil, Kruševac",
-  mapQuery: "Sala Nešvil, Kruševac",
+  venue: "Svečana sala „Nešvil“",
+mapQuery: "Svečana sala Nešvil, Šandora Petefija 6B, Dedina",
   wish: "Biće nam neizmerno zadovoljstvo da ovaj poseban dan podelimo sa vama.",
   rsvp: "Molimo vas da svoj dolazak potvrdite najkasnije do 31.05.2027.",
   contacts: [
