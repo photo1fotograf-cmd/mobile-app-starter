@@ -639,7 +639,7 @@ export function Invitation() {
                       3,
                       8,
                       <a
-                        href={mapLink(invitation.mapQuery)}
+                        href="https://maps.app.goo.gl/iGH3NNNiHLXHQzGc8"
                         target="_blank"
                         rel="noreferrer"
                         tabIndex={interactive ? 0 : -1}
