@@ -597,7 +597,7 @@ export function Invitation() {
                     borderRadius: 6,
                     backgroundColor: colors.paper,
                     border: `1px solid ${colors.paperEdge}`,
-                    boxShadow: `0px 18px 40px ${colors.shadow}47, 0px 2px 6px ${colors.shadow}33`,
+                    boxShadow: `0px 18px 40px ${colors.shadow}47,0px 2px 6px ${colors.shadow}33`,
                   }}
                 >
                   <img src={paperUrl} alt="" className="fill" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: 6, opacity: 0.55 }} />
@@ -625,18 +625,19 @@ export function Invitation() {
                     {line(
                       "details",
                       0,
-                      7,
+                      8,
                       <div className="v" style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
                         <div style={{ width: 28, height: 1, backgroundColor: colors.gold }} />
                         <p className="t" style={{ color: colors.paperInk, fontWeight: 700, fontSize: 28, lineHeight: "34px", letterSpacing: 1.5 }}>{invitation.date}</p>
                         <div style={{ width: 28, height: 1, backgroundColor: colors.gold }} />
                       </div>,
                     )}
-                    {line("details", 1, 7, <p className="t" style={{ ...caps, color: colors.paperInk, fontSize: 17, lineHeight: "22px", letterSpacing: 1 }}>{invitation.time}</p>)}
+                    {line("details", 1, 8, <p className="t" style={{ ...caps, color: colors.paperInk, fontSize: 17, lineHeight: "22px", letterSpacing: 1 }}>{invitation.time}</p>)}
+                    {line("details", 2, 8, <Countdown colors={colors} />)}
                     {line(
                       "details",
-                      2,
-                      7,
+                      3,
+                      8,
                       <a
                         href={mapLink(invitation.mapQuery)}
                         target="_blank"
@@ -655,12 +656,12 @@ export function Invitation() {
                         </span>
                       </a>,
                     )}
-                    {line("details", 3, 7, <p className="t" style={{ ...ink15, marginTop: 8, color: colors.paperInkSoft }}>{invitation.wish}</p>)}
-                    {line("details", 4, 7, <p className="t" style={{ ...ink15, marginTop: 12 }}>{invitation.rsvp}</p>)}
+                    {line("details", 4, 8, <p className="t" style={{ ...ink15, marginTop: 8, color: colors.paperInkSoft }}>{invitation.wish}</p>)}
+                    {line("details", 5, 8, <p className="t" style={{ ...ink15, marginTop: 12 }}>{invitation.rsvp}</p>)}
                     {line(
                       "details",
-                      5,
-                      7,
+                      6,
+                      8,
                       <div className="v" style={{ alignSelf: "stretch", flexDirection: "row", gap: 8, marginTop: 12 }}>
                         {invitation.contacts.map((contact) => (
                           <a
@@ -680,7 +681,7 @@ export function Invitation() {
                         ))}
                       </div>,
                     )}
-                    {line("details", 6, 7, <p className="t" style={{ ...ink15, marginTop: 16, letterSpacing: 0.6 }}>{invitation.signature}</p>)}
+                    {line("details", 7, 8, <p className="t" style={{ ...ink15, marginTop: 16, letterSpacing: 0.6 }}>{invitation.signature}</p>)}
                   </div>
                 </div>
               </div>
@@ -850,8 +851,8 @@ function Seal({ diameter, colors, r }: { diameter: number; colors: Colors; r: Se
 }
 
 /**
- * The names, written by a gold fountain pen: the gold-foil letterforms sit under a mask made of real pen strokes,
- * each uncovered along its path in writing order while the nib follows the same path.
+- The names, written by a gold fountain pen: the gold-foil letterforms sit under a mask made of real pen strokes,
+- each uncovered along its path in writing order while the nib follows the same path.
  */
 function Handwriting({
   width,
@@ -930,6 +931,92 @@ function Handwriting({
       </div>
       <div ref={r("pen")} className="v abs none" style={{ left: 0, top: 0, width: PEN_SIZE, height: PEN_SIZE, opacity: 0 }}>
         <img src={penUrl} alt="" style={{ width: PEN_SIZE, height: PEN_SIZE, objectFit: "contain" }} />
+      </div>
+    </div>
+  );
+}
+
+/** Elegantni brojač do 07.08.2027. u bojama i fontovima pozivnice. */
+function Countdown({ colors }: { colors: Colors }) {
+  const target = new Date("2027-08-07T12:00:00+02:00").getTime();
+  const [timeLeft, setTimeLeft] = useState(() => Math.max(0, target - Date.now()));
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setTimeLeft(Math.max(0, target - Date.now()));
+    }, 1000);
+    return () => clearInterval(id);
+  }, [target]);
+
+  const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((timeLeft / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((timeLeft / (1000 * 60)) % 60);
+  const seconds = Math.floor((timeLeft / 1000) % 60);
+
+  if (timeLeft <= 0) {
+    return (
+      <p style={{ color: colors.goldDeep, fontWeight: 700, fontSize: 15, letterSpacing: 1, marginTop: 8 }}>
+        Danas je naš dan!
+      </p>
+    );
+  }
+
+  const itemStyle: CSSProperties = {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    minWidth: 46,
+  };
+  const numStyle: CSSProperties = {
+    color: colors.paperInk,
+    fontWeight: 700,
+    fontSize: 20,
+    lineHeight: "22px",
+    letterSpacing: 1,
+  };
+  const labelStyle: CSSProperties = {
+    color: colors.paperInkSoft,
+    fontSize: 10,
+    lineHeight: "14px",
+    letterSpacing: 1.5,
+    textTransform: "uppercase",
+    marginTop: 2,
+  };
+
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 10,
+        marginTop: 10,
+        marginBottom: 8,
+        padding: "8px 14px",
+        borderRadius: 10,
+        border: `1px solid ${colors.gold}66`,
+        backgroundColor: `${colors.goldLight}1f`,
+      }}
+    >
+      <div style={itemStyle}>
+        <span style={numStyle}>{days}</span>
+        <span style={labelStyle}>Dana</span>
+      </div>
+      <span style={{ color: colors.gold, fontSize: 16, fontWeight: 600 }}>:</span>
+      <div style={itemStyle}>
+        <span style={numStyle}>{String(hours).padStart(2, "0")}</span>
+        <span style={labelStyle}>Sati</span>
+      </div>
+      <span style={{ color: colors.gold, fontSize: 16, fontWeight: 600 }}>:</span>
+      <div style={itemStyle}>
+        <span style={numStyle}>{String(minutes).padStart(2, "0")}</span>
+        <span style={labelStyle}>Min</span>
+      </div>
+      <span style={{ color: colors.gold, fontSize: 16, fontWeight: 600 }}>:</span>
+      <div style={itemStyle}>
+        <span style={numStyle}>{String(seconds).padStart(2, "0")}</span>
+        <span style={labelStyle}>Sek</span>
       </div>
     </div>
   );
